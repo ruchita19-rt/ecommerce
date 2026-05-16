@@ -1,0 +1,214 @@
+export default function EcommerceWebsite() {
+  const products = [
+    {
+      name: 'Premium Headphones',
+      price: '$199',
+      image:
+        'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1200&auto=format&fit=crop',
+    },
+    {
+      name: 'Smart Watch',
+      price: '$149',
+      image:
+        'https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1200&auto=format&fit=crop',
+    },
+    {
+      name: 'Gaming Laptop',
+      price: '$1299',
+      image:
+        'https://images.unsplash.com/photo-1517336714739-489689fd1ca8?q=80&w=1200&auto=format&fit=crop',
+    },
+    {
+      name: 'Sneakers',
+      price: '$89',
+      image:
+        'https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop',
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-900">
+      {/* Navbar */}
+      <nav className="flex items-center justify-between px-8 py-5 bg-white shadow-sm sticky top-0 z-50">
+        <h1 className="text-3xl font-bold tracking-wide">ShopElite</h1>
+
+        <div className="hidden md:flex gap-8 text-lg font-medium">
+          <a href="#" className="hover:text-blue-600 transition">Home</a>
+          <a href="#products" className="hover:text-blue-600 transition">Products</a>
+          <a href="#about" className="hover:text-blue-600 transition">About</a>
+          <a href="#contact" className="hover:text-blue-600 transition">Contact</a>
+        </div>
+
+        <button className="bg-black text-white px-5 py-2 rounded-xl hover:scale-105 transition">
+          Cart
+        </button>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="grid md:grid-cols-2 items-center px-8 md:px-16 py-16 gap-10">
+        <div>
+          <h2 className="text-5xl md:text-6xl font-extrabold leading-tight mb-6">
+            Upgrade Your Style With Modern Shopping
+          </h2>
+
+          <p className="text-lg text-gray-600 mb-8">
+            Discover premium products with elegant designs, best quality,
+            and unbeatable prices.
+          </p>
+
+          <div className="flex gap-4">
+            <button className="bg-black text-white px-6 py-3 rounded-2xl text-lg hover:scale-105 transition">
+              Shop Now
+            </button>
+
+            <button className="border border-black px-6 py-3 rounded-2xl text-lg hover:bg-black hover:text-white transition">
+              Explore
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <img
+            src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=1400&auto=format&fit=crop"
+            alt="fashion"
+            className="rounded-3xl shadow-2xl object-cover h-[500px] w-full"
+          />
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="grid md:grid-cols-3 gap-6 px-8 md:px-16 py-10">
+        <div className="bg-white p-8 rounded-3xl shadow-md hover:shadow-xl transition">
+          <h3 className="text-2xl font-bold mb-3">Fast Delivery</h3>
+          <p className="text-gray-600">
+            Get your products delivered safely and quickly to your doorstep.
+          </p>
+        </div>
+
+        <div className="bg-white p-8 rounded-3xl shadow-md hover:shadow-xl transition">
+          <h3 className="text-2xl font-bold mb-3">Secure Payment</h3>
+          <p className="text-gray-600">
+            Multiple secure payment methods for safe transactions.
+          </p>
+        </div>
+
+        <div className="bg-white p-8 rounded-3xl shadow-md hover:shadow-xl transition">
+          <h3 className="text-2xl font-bold mb-3">Premium Quality</h3>
+          <p className="text-gray-600">
+            Carefully selected premium products with modern designs.
+          </p>
+        </div>
+      </section>
+
+      {/* Products */}
+      <section id="products" className="px-8 md:px-16 py-16">
+        <div className="flex items-center justify-between mb-10">
+          <h2 className="text-4xl font-bold">Trending Products</h2>
+
+          <input
+            type="text"
+            placeholder="Search products..."
+            className="border px-4 py-2 rounded-xl w-64 outline-none focus:ring-2 focus:ring-black"
+          />
+        </div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {products.map((product, index) => (
+            <div
+              key={index}
+              className="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 transition duration-300"
+            >
+              <img
+                src={product.image}
+                alt={product.name}
+                className="h-64 w-full object-cover"
+              />
+
+              <div className="p-5">
+                <h3 className="text-2xl font-semibold mb-2">
+                  {product.name}
+                </h3>
+
+                <p className="text-gray-500 mb-4">Premium Collection</p>
+
+                <div className="flex items-center justify-between">
+                  <span className="text-2xl font-bold">{product.price}</span>
+
+                  <button className="bg-black text-white px-4 py-2 rounded-xl hover:scale-105 transition">
+                    Buy
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Banner */}
+      <section className="mx-8 md:mx-16 my-16 bg-black text-white rounded-3xl p-12 text-center">
+        <h2 className="text-5xl font-bold mb-5">Mega Sale 50% OFF</h2>
+
+        <p className="text-lg text-gray-300 mb-8">
+          Limited-time offer on selected premium products.
+        </p>
+
+        <button className="bg-white text-black px-8 py-3 rounded-2xl text-lg font-semibold hover:scale-105 transition">
+          Grab Deals
+        </button>
+      </section>
+
+      {/* Footer */}
+      <footer
+        id="contact"
+        className="bg-white border-t mt-16 px-8 md:px-16 py-10"
+      >
+        <div className="grid md:grid-cols-4 gap-8">
+          <div>
+            <h3 className="text-2xl font-bold mb-4">ShopElite</h3>
+            <p className="text-gray-600">
+              Modern eCommerce platform for stylish and premium shopping.
+            </p>
+          </div>
+
+          <div>
+            <h4 className="font-bold text-lg mb-3">Company</h4>
+            <ul className="space-y-2 text-gray-600">
+              <li>About</li>
+              <li>Careers</li>
+              <li>Blog</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-bold text-lg mb-3">Support</h4>
+            <ul className="space-y-2 text-gray-600">
+              <li>Help Center</li>
+              <li>Privacy Policy</li>
+              <li>Terms</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-bold text-lg mb-3">Newsletter</h4>
+
+            <div className="flex gap-2">
+              <input
+                type="email"
+                placeholder="Enter email"
+                className="border rounded-xl px-4 py-2 w-full outline-none"
+              />
+
+              <button className="bg-black text-white px-5 rounded-xl">
+                Join
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="border-t mt-10 pt-6 text-center text-gray-500">
+          © 2026 ShopElite. All rights reserved.
+        </div>
+      </footer>
+    </div>
+  );
+}
